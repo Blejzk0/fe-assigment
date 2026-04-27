@@ -17,6 +17,8 @@ const renderLayout = (content) => {
     const app = document.querySelector("#app");
 
     const template = html`
+        <div id="notification-container" class="notification-container"></div>
+
         ${renderHeader()}
         <main class="l-page__main">${content}</main>
         ${renderFooter()}
@@ -33,12 +35,12 @@ const showAssignmentPage = () => {
     renderLayout(pageContent);
 };
 
-const showSolutionPage = async () => {
+export const showSolutionPage = async () => {
     // Show loading state
     renderLayout(html`<div class="l-solution">Loading...</div>`);
 
     // Load data and render page
-    const pageContent = await loadAndRenderSolutionPage();
+    const pageContent = await loadAndRenderSolutionPage(() => showSolutionPage());
     renderLayout(pageContent);
 };
 

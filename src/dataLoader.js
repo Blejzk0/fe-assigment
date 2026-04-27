@@ -40,7 +40,7 @@ const setCachedData = (data) => {
     if (!CONFIG.DEV_MODE) {
         return;
     }
-
+    
     try {
         localStorage.setItem(CACHE_KEY, JSON.stringify(data));
         localStorage.setItem(CACHE_TIMESTAMP_KEY, Date.now().toString());
@@ -69,6 +69,7 @@ export const loadData = async () => {
 
     try {
         console.log("[Data Loader] Fetching fresh data from API...");
+        
         const [banner, ctaBanner, products, categories] = await Promise.all([
             fetch(`${CONFIG.API_BASE_URL}/banner${modeParam}`).then((r) => r.json()),
             fetch(`${CONFIG.API_BASE_URL}/cta-banner${modeParam}`).then((r) => r.json()),
@@ -82,6 +83,8 @@ export const loadData = async () => {
             products: products.data,
             categories: categories.data,
         };
+
+        console.log(data);
 
         // Cache data in DEV mode
         setCachedData(data);

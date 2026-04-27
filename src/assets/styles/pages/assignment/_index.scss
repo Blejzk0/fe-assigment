@@ -68,13 +68,13 @@
     }
 
     a {
-        color: #dd1969;
+        color: var(--c-primary);
         text-decoration: none;
         word-break: break-all;
         transition: color 0.2s ease;
 
         &:hover {
-            color: #c01559;
+            color: var(--c-primary-hover);
             text-decoration: underline;
         }
     }
@@ -101,16 +101,16 @@
         color: #fff;
         text-decoration: none;
         cursor: pointer;
-        background: #dd1969;
+        background: var(--c-primary);
         border-radius: 0.4rem;
         transition: background 0.2s ease;
 
         &:hover {
-            background: #c01559;
+            background: var(--c-primary-hover);
         }
 
         &:active {
-            background: #a01249;
+            background: var(--c-primary-active);
         }
     }
 }

@@ -2,9 +2,25 @@
 
 @use "./solution_banner";
 @use "./solution_content";
+@use "./solution_products";
+@use "./solution_categories";
+@use "./error";
+@use "./notifications";
+
 
 .l-solution {
     &__banner {
         margin-bottom: 10rem;
+    }
+
+    &__categories {
+        display: flex;
+        margin: 8rem auto 0 auto;
+    }
+}
+
+.animated {
+    &__in-out {
+        transition: all 0.2s ease-in-out;
     }
 }

@@ -1,1 +1,18 @@
 @use "./../init" as *;
+
+@font-face {
+    font-family: "DM Sans";
+    src: url("/fonts/DM_Sans/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}
+
+
+@font-face {
+    font-family: "Wix Madefor Display";
+    src: url("/fonts/Wix_Madefor_Display/WixMadeforDisplay-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: swap;
+}

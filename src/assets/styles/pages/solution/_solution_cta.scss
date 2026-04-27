@@ -2,25 +2,22 @@
 
 .c-solution-cta {
     position: relative;
-    width: 64rem;
-    height: 54rem;
     overflow: hidden;
-    border-radius: 0.8rem;
+    border-radius: var(--banner-border-radius);
+    height: 100%;
 
     &__image {
         position: absolute;
         inset: 0;
-        background-color: var(--c-bg);
-        background-position: center;
-        background-size: cover;
-        border-radius: 0.8rem;
+        background: url("../../../images/tanjna-ponuka.webp") center/cover no-repeat;
+        border-radius: var(--banner-border-radius);
     }
 
     &__overlay {
         position: absolute;
         inset: 0;
         background: rgb(0 0 0 / 40%);
-        border-radius: 0.8rem;
+        border-radius: var(--banner-border-radius);
     }
 
     &__content {
@@ -31,8 +28,9 @@
         align-items: flex-start;
         justify-content: flex-end;
         height: 100%;
-        padding: 4.8rem;
+        padding: 4.8rem clamp(1.5rem, 6.4vw, 4.8rem);
         color: #fff;
+        width: 100%;
 
         &__title {
             margin: 0;
@@ -40,6 +38,11 @@
             font-size: 3.5rem;
             font-weight: 800;
             line-height: 1.2;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         &__description {
@@ -48,10 +51,16 @@
             font-size: 1.6rem;
             font-weight: 400;
             line-height: 1.6;
+            max-width: 54rem;;
 
             strong {
                 font-weight: 800;
             }
+
+            display: -webkit-box;
+            -webkit-line-clamp: 10;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         &__button {
@@ -62,17 +71,17 @@
             padding: 1.6rem 2rem;
             color: #fff;
             cursor: pointer;
-            background: #dd1969;
+            background: var(--c-primary);
             border: none;
             border-radius: 0.4rem;
             transition: background 0.2s ease;
 
             &:hover {
-                background: #c01559;
+                background: var(--c-primary-hover);
             }
 
             &:active {
-                background: #a01249;
+                background: var(--c-primary-active);
             }
 
             .sc-text {
@@ -87,6 +96,212 @@
                 width: 2rem;
                 height: 2rem;
             }
+
+            @media (max-width: 375px) {
+                width: 100%;
+            }
         }
     }
 }
+
+.c-solution-cta-modal {
+    background-color: var(--c-white);
+    border-radius: 0.4rem;
+
+    max-width: 58.8rem;
+    width: 95vw;
+
+    border: none;
+    margin: auto;
+
+    &__body {
+        position: relative;
+        
+        display: flex;
+        flex-direction: column;
+        gap: 3.2rem;
+        padding: 4rem;
+
+        @media (max-width: 400px) {
+            padding: 2rem;
+        }
+
+        .title-container {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+
+            @media (max-width: 610px) {
+                flex-direction: column;
+            }
+        }
+    
+        .modal-title {
+            font-family: "Wix Madefor Display", sans-serif;
+            font-size: 2.4rem;
+            font-weight: 800;
+            line-height: 1.4;
+            
+            max-width: 58%;    
+
+            @media (max-width: 610px) {
+                flex-direction: column;
+                max-width: 100%;
+            }
+        }
+    
+        .required-fields {
+            font-size: 1.4rem;
+            font-weight: 500;
+            font-family: "DM Sans", sans-serif;
+            line-height: 1.5;
+            color: var(--c-primary);
+    
+            margin-top: auto;
+        }
+    
+        .modal-close-button {
+            position: absolute;
+            top: 1.6rem;
+            right: 1.6rem;
+
+            display: grid;
+            place-content: center;
+            
+            padding: 0.5rem;
+
+            cursor: pointer;
+            border: none;
+            background-color: transparent;
+
+            transition: transform 0.3s ease-in-out;
+
+            &:hover {
+                transform: scale(1.1);
+            }
+        }
+
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2.4rem 1.6rem;
+
+            .columns {
+                display: flex;
+                gap: inherit;
+
+                @media (max-width: 500px) {
+                    flex-direction: column;
+                }
+            }
+
+            .field {
+                display: flex;
+                flex-direction: column;
+                gap: 0.4rem;
+
+                flex: 1;
+
+                font-family: "DM Sans", sans-serif;
+
+                r {
+                    color: var(--c-primary);
+                }
+
+                label {
+                    font-size: 1.5rem;
+                    font-weight: 700;
+                    line-height: 1.5;
+                }
+
+                .input-field {
+                    background-color: var(--c-white);
+                    border-radius: 0.4rem;
+                    border: 1px solid var(--c-light-gray);
+                    padding: 1.5rem 2rem;
+
+                    appearance: none;
+                    -webkit-appearance: none;
+
+                    font-size: 1.4rem;
+                    font-weight: 500;
+                    line-height: 1;
+                    font-family: "DM Sans", sans-serif;
+
+                    color: var(--c-gray);
+
+                    &::placeholder {
+                        color: var(--c-gray);
+                        font-family: "DM Sans", sans-serif;
+                    }
+
+                    &__select {
+                        position: relative;
+
+                        &::after {
+                            content: 's';
+                            display: block;
+                            position: absolute;
+                            right: 1.2rem;
+                            top: 50%;
+                            transform: translateY(-50%);
+                            pointer-events: none;
+    
+                            width: 50px;
+                            height: 50px;
+                            background: red;
+                            border-left: 5px solid transparent;
+                            border-right: 5px solid transparent;
+                            border-top: 6px solid var(--c-gray);
+                        }
+                    }
+
+                    &.invalid {
+                        border: 1px solid rgb(255, 142, 142);
+                        background-color: rgb(255, 224, 224);
+                        color: rgb(255, 48, 48);
+                        animation: input_shake 0.2s forwards ease-in-out;
+                    }
+
+                    @keyframes input_shake {
+                        0%, 100% { transform: translateX(0); }
+                        25% { transform: translateX(-6px); }
+                        75% { transform: translateX(6px); }
+                    }
+                }
+            }
+
+
+            .form-cta {
+                display: flex;
+                gap: 1rem 5rem;
+                align-items: center;
+
+                @media (max-width: 575px) {
+                    flex-direction: column;
+                }
+
+                &__button {
+                    gap: 0.3rem;
+                    padding: 1.95rem 3.2rem;
+
+                    @media (max-width: 575px) {
+                        width: 100%;
+                    }
+                }
+
+                &__privacy-policy-message {
+                    font-size: 1.4rem;
+                    font-weight: 400;
+                    line-height: 1.5;
+                    font-family: "DM Sans", sans-serif;
+                }
+            }
+
+            a {
+                color: var(--c-primary);
+            }
+        }
+    }
+}
+

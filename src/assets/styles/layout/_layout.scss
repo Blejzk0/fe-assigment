@@ -17,11 +17,16 @@
     &__main {
         flex: 1;
         padding: 3.2rem 0;
+
+        @media (max-width: 375px) {
+            padding: 0;
+        }
     }
+
 
     &__footer {
         padding: 1.6rem 0;
         background-color: var(--c-white);
-        border-top: 1px solid var(--c-border);
+        border-top: 1px solid var(--c-background);
     }
 }

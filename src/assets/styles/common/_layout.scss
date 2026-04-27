@@ -4,7 +4,18 @@
     // base colors
     --c-white: #fff;
     --c-black: #000;
-    --c-border: #e0e2e8;
+    --c-background: #F1F0F6;
+    --c-background-100: #e4e2ea;
+    --c-gray: #555555;
+    --c-light-gray: #CACACA;
+
+    --c-primary: #dd1969;
+    --c-primary-hover: #c01559;
+    --c-primary-active: #a01249;
+    --c-primary-light: #dd19676d;
+
+    --c-badge-purple: #7D2F78;
+    --c-badge-green: #149721;
 
     // project colors
     --c-font: var(--c-black);
@@ -12,13 +23,18 @@
 
     // sizes
     --s-container-padding: 2rem;
+    --xs-container-padding: 1.2rem;
+
+    //border-radius
+    --banner-border-radius: 0.8rem;
+
 
     // fonts
     --f-primary: system-ui, avenir, helvetica, arial, sans-serif;
 }
 
 body {
-    min-width: 36rem;
+    min-width: 34rem;
     min-height: 100dvh;
     overflow-x: hidden;
     font-family: var(--f-primary);
@@ -35,10 +51,91 @@ body {
 .l-container {
     width: 100%;
     max-width: 160rem;
-    padding: 0 var(--s-container-padding);
     margin: 0 auto;
+    padding: 0 var(--s-container-padding);
+
+    @media (max-width: 1024px) {
+        padding: 0 var(--xs-container-padding);
+    }
+
+    @media (max-width: 500px) {
+        padding: 0 var(--xs-container-padding);
+    }
+
+    @media (max-width: 375px) {
+        padding: 0 ;
+    }
 
     &.is-shorter {
-        max-width: 132rem;
+        max-width: 136rem;
+    }
+    
+    @media (max-width: 375px) {
+        --banner-border-radius: 0rem;
     }
 }
+
+.cta-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: #fff;
+    cursor: pointer;
+    background: var(--c-primary);
+    border: none;
+    border-radius: 0.4rem;
+    transition: background 0.2s ease;
+
+    &:hover {
+        background: var(--c-primary-hover);
+    }
+
+    &:active {
+        background: var(--c-primary-active);
+    }
+
+    .sc-text {
+        font-family: "Wix Madefor Display", sans-serif;
+        font-size: 1.6rem;
+        font-weight: 700;
+        white-space: nowrap;
+    }
+
+    .sc-icon {
+        flex-shrink: 0;
+        width: 2rem;
+        height: 2rem;
+    }
+}
+
+.l-dialog {
+    display: none;
+    position: fixed;    
+    top: 0;
+    left: 0;
+
+    background-color: rgba(0, 0, 0, 0.276);
+    backdrop-filter: blur(3px);
+
+    width: 100vw;
+    height: 100vh;
+
+    z-index: 9998;
+    
+    & > div {
+        animation: fade_in 0.2s forwards ease-in-out;
+    }
+    
+    @keyframes fade_in {
+        0% {transform: translateY(20rem); opacity: 0;}
+        100% {transform: translateY(0); opacity: 1;}
+    }
+
+    &.is-open {
+        display: flex;
+    }
+
+}
+
+
+

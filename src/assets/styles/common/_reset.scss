@@ -1,12 +1,17 @@
 @use "./../init" as *;
 
 * {
-    box-sizing: border-box;
+    box-sizing: border-box !important;
     padding: 0;
     margin: 0;
+
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
 }
 
 html {
     font-size: 10px;
     scroll-behavior: smooth;
 }
+

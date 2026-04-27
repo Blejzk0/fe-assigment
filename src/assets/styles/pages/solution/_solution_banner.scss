@@ -2,17 +2,22 @@
 
 .c-solution-banner {
     position: relative;
-    height: 56.9rem;
     overflow: hidden;
-    border-radius: 0.8rem;
+    border-radius: var(--banner-border-radius);
+    
+    @media (max-width: 375px) {
+        --banner-border-radius: 0rem;
+    }
+
+    @media (min-width: 720px) {
+        max-height: 56.9rem;
+    }
 
     &__image {
         position: absolute;
         inset: 0;
-        background-color: var(--c-bg);
-        background-position: center;
-        background-size: cover;
-        border-radius: 0.8rem;
+        background: url("../../../images/main-banner.webp") center/cover no-repeat;
+        border-radius: var(--banner-border-radius);
     }
 
     &__overlay {
@@ -24,7 +29,7 @@
             rgb(0 0 0 / 20%) 50%,
             transparent 100%
         );
-        border-radius: 0.8rem;
+        border-radius: var(--banner-border-radius);
     }
 
     &__content {
@@ -34,21 +39,31 @@
         gap: 3.2rem;
         align-items: flex-start;
         justify-content: center;
-        height: 100%;
-        padding: 12.8rem 9.7rem;
+        padding: 12.8rem clamp(1.5rem, 6.4vw, 9.7rem);
+
+        @media (max-width: 720px) {
+            justify-content: end;
+            padding-bottom: clamp(1.5rem, 6.4vw, 9.7rem);
+        }
+
         color: #fff;
 
         &__title {
-            width: 52rem;
+            max-width: 52rem;
             margin: 0;
             font-family: "Wix Madefor Display", sans-serif;
-            font-size: 5.2rem;
+            font-size: clamp(3.8rem, 10.53vw, 5.2rem);
             font-weight: 800;
             line-height: 1.25;
+
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         &__description {
-            width: 52rem;
+            max-width: 52rem;
             margin: 0;
             font-family: "DM Sans", sans-serif;
             font-size: 1.6rem;
@@ -58,6 +73,11 @@
             strong {
                 font-weight: 800;
             }
+
+            display: -webkit-box;
+            -webkit-line-clamp: 7;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
         }
 
         &__button {
@@ -68,17 +88,21 @@
             padding: 1.6rem 2rem;
             color: #fff;
             cursor: pointer;
-            background: #dd1969;
+            background: var(--c-primary);
             border: none;
             border-radius: 0.4rem;
             transition: background 0.2s ease;
 
             &:hover {
-                background: #c01559;
+                background: var(--c-primary-hover);
             }
 
             &:active {
-                background: #a01249;
+                background: var(--c-primary-active);
+            }
+
+            @media (max-width: 375px) {
+                width: 100%;
             }
 
             .sb-text {
